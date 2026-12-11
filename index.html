@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FinançaPro — Gestão Financeira Pessoal</title>
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230F766E'/%3E%3Cpath d='M18 42 L28 30 L36 36 L47 21' stroke='%23ffffff' stroke-width='5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='47' cy='21' r='4' fill='%2334D399'/%3E%3C/svg%3E" />
+</head>
+<body>
+  <div class="app-shell" id="appShell">
+    <!-- Sidebar Backdrop (Mobile) -->
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" id="sidebar" aria-label="Navegação principal">
+      <div class="sidebar-header">
+        <div class="brand">
+          <div class="brand-logo" aria-hidden="true">
+            <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M5 23L12.5 14.5L18.5 19.5L27 9" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M21 9H27V15" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div class="brand-text">
+            <span class="brand-name">FinançaPro</span>
+            <span class="brand-tagline">Gestão Pessoal</span>
+          </div>
+        </div>
+        <button class="icon-btn mobile-only" id="closeSidebarBtn" aria-label="Fechar menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <!-- Active Profile Card in Sidebar -->
+      <div class="sidebar-profile" id="sidebarProfileCard" role="button" tabindex="0" title="Gerenciar perfil de usuário">
+        <div class="avatar avatar-md" id="sidebarAvatar"></div>
+        <div class="sidebar-profile-info">
+          <div class="sidebar-profile-name" id="sidebarProfileName">Carregando...</div>
+          <div class="sidebar-profile-role" id="sidebarProfileRole">Perfil Pessoal</div>
+        </div>
+        <svg class="chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-section-label">Principal</div>
+        <button class="nav-item active" data-view="dashboard">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>
+          <span>Painel Geral</span>
+        </button>
+        <button class="nav-item" data-view="transactions">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 16V4m0 0L3 8m4-4l4 4M17 8v12m0 0l4-4m-4 4l-4-4"/></svg>
+          <span>Lançamentos</span>
+          <span class="nav-badge" id="pendingBadge" hidden>0</span>
+        </button>
+        <button class="nav-item" data-view="accounts">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2.5"/><path d="M2 10h20"/></svg>
+          <span>Contas e Cartões</span>
+        </button>
+
+        <div class="nav-section-label">Planejamento</div>
+        <button class="nav-item" data-view="budgets">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21.21 15.89A10 10 0 118 2.83"/><path d="M22 12A10 10 0 0012 2v10z"/></svg>
+          <span>Orçamentos</span>
+        </button>
+        <button class="nav-item" data-view="goals">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg>
+          <span>Metas Financeiras</span>
+        </button>
+        <button class="nav-item" data-view="waste-savings">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v4m0 12v4M4.93 4.93l2.83 2.83m8.48 8.48l2.83 2.83M2 12h4m12 0h4M4.93 19.07l2.83-2.83m8.48-8.48l2.83-2.83"/><circle cx="12" cy="12" r="4"/></svg>
+          <span>Desperdícios &amp; Economia</span>
+        </button>
+        <button class="nav-item" data-view="vault">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="12" cy="12" r="3"/><path d="M12 9v-2m0 10v-2m3-3h2m-10 0h2"/></svg>
+          <span>Meu Cofre</span>
+        </button>
+        <button class="nav-item" data-view="reports">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg>
+          <span>Relatórios e Gráficos</span>
+        </button>
+
+        <div class="nav-section-label">Conta</div>
+        <button class="nav-item" data-view="profile">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          <span>Perfil e Ajustes</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="health-mini" id="sidebarHealthCard" data-view-jump="reports" role="button" tabindex="0">
+          <div class="health-mini-top">
+            <span>Saúde Financeira</span>
+            <strong id="sidebarHealthScore">--</strong>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="sidebarHealthBar" style="width: 0%"></div>
+          </div>
+          <small id="sidebarHealthLabel">Calculando...</small>
+        </div>
+        <button class="sidebar-logout-btn" id="logoutBtn" type="button" title="Encerrar sessão">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+          <span>Sair da Conta</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="main-wrapper">
+      <!-- Topbar -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="icon-btn mobile-only" id="openSidebarBtn" aria-label="Abrir menu">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"/></svg>
+          </button>
+          <div class="page-heading">
+            <h1 id="pageTitle">Painel Geral</h1>
+            <p id="pageSubtitle">Visão consolidada das suas finanças</p>
+          </div>
+        </div>
+
+        <div class="topbar-controls">
+          <!-- Month Selector -->
+          <div class="month-picker" id="globalMonthPicker" aria-label="Selecionar mês">
+            <button class="icon-btn-sm" id="prevMonthBtn" title="Mês anterior" aria-label="Mês anterior">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
+            </button>
+            <button class="month-label" id="currentMonthBtn" title="Voltar para o mês atual">Dezembro 2026</button>
+            <button class="icon-btn-sm" id="nextMonthBtn" title="Próximo mês" aria-label="Próximo mês">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+            </button>
+          </div>
+
+          <!-- Profile Switcher Dropdown -->
+          <div class="profile-switcher-wrap">
+            <button class="btn btn-ghost btn-sm" id="profileSwitcherBtn" title="Trocar de perfil">
+              <span class="dot-indicator"></span>
+              <span id="topbarProfileLabel">Perfil</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><path d="M6 9l6 6 6-6"/></svg>
+            </button>
+            <div class="dropdown-menu" id="profileDropdown" hidden></div>
+          </div>
+
+          <!-- Privacy Mode Toggle -->
+          <button class="icon-btn" id="privacyToggleBtn" title="Modo privacidade (ocultar valores)" aria-label="Ocultar ou mostrar valores">
+            <svg id="eyeOpenIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+            <svg id="eyeClosedIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" hidden><path d="M17.94 17.94A10.07 10.07 0 0112 20c-7 0-11-8-11-8a18.45 18.45 0 015.06-5.94M9.9 4.24A9.12 9.12 0 0112 4c7 0 11 8 11 8a18.5 18.5 0 01-2.16 3.19m-6.72-1.07a3 3 0 11-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
+          </button>
+
+          <!-- Theme Toggle -->
+          <button class="icon-btn" id="themeToggleBtn" title="Alternar tema claro/escuro" aria-label="Alternar tema">
+            <svg id="moonIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+            <svg id="sunIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" hidden><circle cx="12" cy="12" r="5"/><path d="M12 1v2m0 18v2M4.22 4.22l1.42 1.42m12.72 12.72l1.42 1.42M1 12h2m18 0h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+          </button>
+
+          <!-- Quick Add Transaction -->
+          <button class="btn btn-primary" id="quickAddTxBtn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="16" height="16"><path d="M12 5v14M5 12h14"/></svg>
+            <span>Novo Lançamento</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Dynamic Content Container -->
+      <main class="main-content" id="mainContent">
+        <!-- ================= VIEW: DASHBOARD ================= -->
+        <section class="view active" id="view-dashboard">
+          <!-- KPI Strip -->
+          <div class="kpi-grid" id="dashboardKpis"></div>
+
+          <!-- Primary Charts Row -->
+          <div class="grid-2-1">
+            <article class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Fluxo de Caixa Mensal</h2>
+                  <p class="card-subtitle">Receitas, despesas e saldo líquido acumulado</p>
+                </div>
+                <div class="segmented-control" id="cashflowRangeControl">
+                  <button class="seg-btn active" data-months="6">6M</button>
+                  <button class="seg-btn" data-months="12">12M</button>
+                </div>
+              </div>
+              <div class="chart-box" id="chartCashflow"></div>
+            </article>
+
+            <article class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Despesas por Categoria</h2>
+                  <p class="card-subtitle" id="donutSubtitle">Distribuição no mês</p>
+                </div>
+                <button class="btn-link" data-view-jump="budgets">Orçamentos</button>
+              </div>
+              <div class="chart-box chart-box-donut" id="chartCategoryDonut"></div>
+              <div class="donut-legend" id="donutLegend"></div>
+            </article>
+          </div>
+
+          <!-- Secondary Row: Wealth Evolution + Budgets & Goals -->
+          <div class="grid-2">
+            <article class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Evolução Patrimonial</h2>
+                  <p class="card-subtitle">Crescimento do saldo consolidado nos últimos meses</p>
+                </div>
+                <span class="pill pill-success" id="wealthTrendPill">--</span>
+              </div>
+              <div class="chart-box" id="chartWealthArea"></div>
+            </article>
+
+            <article class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Orçamentos em Destaque</h2>
+                  <p class="card-subtitle">Acompanhamento dos limites definidos no mês</p>
+                </div>
+                <button class="btn-link" data-view-jump="budgets">Ver todos</button>
+              </div>
+              <div class="stack-list" id="dashboardBudgetsList"></div>
+            </article>
+          </div>
+
+          <!-- Bottom Row: Recent Transactions + Goals Summary -->
+          <div class="grid-2-1">
+            <article class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Lançamentos Recentes</h2>
+                  <p class="card-subtitle">Últimas movimentações registradas no período</p>
+                </div>
+                <button class="btn-link" data-view-jump="transactions">Ver extrato completo</button>
+              </div>
+              <div class="table-wrap" id="dashboardRecentTx"></div>
+            </article>
+
+            <article class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Metas em Progresso</h2>
+                  <p class="card-subtitle">Seus objetivos financeiros ativos</p>
+                </div>
+                <button class="btn-link" data-view-jump="goals">Gerenciar</button>
+              </div>
+              <div class="stack-list" id="dashboardGoalsList"></div>
+            </article>
+          </div>
+        </section>
+
+        <!-- ================= VIEW: TRANSACTIONS ================= -->
+        <section class="view" id="view-transactions">
+          <div class="toolbar-card card">
+            <div class="filters-grid">
+              <div class="input-icon-wrap">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+                <input type="search" id="txSearchInput" class="input" placeholder="Buscar descrição, nota ou categoria..." />
+              </div>
+              <select id="txFilterType" class="select" aria-label="Filtrar por tipo">
+                <option value="all">Todos os tipos</option>
+                <option value="income">Receitas</option>
+                <option value="expense">Despesas</option>
+                <option value="transfer">Transferências</option>
+              </select>
+              <select id="txFilterCategory" class="select" aria-label="Filtrar por categoria">
+                <option value="all">Todas as categorias</option>
+              </select>
+              <select id="txFilterAccount" class="select" aria-label="Filtrar por conta">
+                <option value="all">Todas as contas</option>
+              </select>
+              <select id="txFilterStatus" class="select" aria-label="Filtrar por status">
+                <option value="all">Todos os status</option>
+                <option value="paid">Pago / Confirmado</option>
+                <option value="pending">Pendente</option>
+              </select>
+              <select id="txFilterScope" class="select" aria-label="Período">
+                <option value="month">Apenas mês selecionado</option>
+                <option value="all">Todo o histórico</option>
+              </select>
+            </div>
+            <div class="toolbar-actions">
+              <div class="summary-chips" id="txSummaryChips"></div>
+              <div class="btn-group">
+                <button class="btn btn-outline btn-sm" id="exportCsvBtn">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="15" height="15"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                  Exportar CSV
+                </button>
+                <button class="btn btn-primary btn-sm" id="addTxBtnInline">
+                  + Novo Lançamento
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <article class="card">
+            <div class="table-wrap" id="transactionsTableWrap"></div>
+          </article>
+        </section>
+
+        <!-- ================= VIEW: ACCOUNTS ================= -->
+        <section class="view" id="view-accounts">
+          <div class="section-header-bar">
+            <div class="kpi-inline-strip" id="accountsKpiStrip"></div>
+            <div class="btn-group">
+              <button class="btn btn-outline" id="quickTransferBtn">Transferir entre Contas</button>
+              <button class="btn btn-primary" id="addAccountBtn">+ Nova Conta / Cartão</button>
+            </div>
+          </div>
+          <div class="cards-grid-3" id="accountsGrid"></div>
+        </section>
+
+        <!-- ================= VIEW: BUDGETS ================= -->
+        <section class="view" id="view-budgets">
+          <div class="section-header-bar">
+            <div class="kpi-inline-strip" id="budgetsKpiStrip"></div>
+            <button class="btn btn-primary" id="addBudgetBtn">+ Definir Orçamento</button>
+          </div>
+          <div class="grid-2-1">
+            <article class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Limites por Categoria</h2>
+                  <p class="card-subtitle">Acompanhe quanto já foi consumido em cada categoria neste mês</p>
+                </div>
+              </div>
+              <div class="stack-list-lg" id="budgetsList"></div>
+            </article>
+            <article class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Orçado vs. Realizado</h2>
+                  <p class="card-subtitle">Comparativo visual das principais categorias</p>
+                </div>
+              </div>
+              <div class="chart-box" id="chartBudgetCompare"></div>
+            </article>
+          </div>
+        </section>
+
+        <!-- ================= VIEW: GOALS ================= -->
+        <section class="view" id="view-goals">
+          <div class="section-header-bar">
+            <div class="kpi-inline-strip" id="goalsKpiStrip"></div>
+            <button class="btn btn-primary" id="addGoalBtn">+ Nova Meta</button>
+          </div>
+          <div class="cards-grid-3" id="goalsGrid"></div>
+        </section>
+
+        <!-- ================= VIEW: WASTE & SAVINGS ================= -->
+        <section class="view" id="view-waste-savings">
+          <div class="rc-kpi-grid" id="wasteKpiGrid"></div>
+
+          <div class="grid-2">
+            <article class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Raio-X da Regra 50 / 30 / 20</h2>
+                  <p class="card-subtitle">Como suas despesas do mês se dividem entre Essenciais, Estilo de Vida e Desperdícios</p>
+                </div>
+              </div>
+              <div id="wasteBarsContainer"></div>
+              <div class="stack-list" id="wasteInsightsList" style="margin-top: 14px;"></div>
+            </article>
+
+            <article class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Simulador de Economia Mensal</h2>
+                  <p class="card-subtitle">Ajuste os cortes por categoria e veja quanto você acumula em 12 meses</p>
+                </div>
+                <button class="btn btn-ghost btn-sm" id="resetSimBtn">Zerar Cortes</button>
+              </div>
+              <div id="wasteSlidersContainer"></div>
+              <div class="rc-sim-highlight" id="wasteSimResult"></div>
+            </article>
+          </div>
+
+          <article class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Radar de Lançamentos do Mês</h2>
+                <p class="card-subtitle">Clique na etiqueta de qualquer gasto para reclassificá-lo entre Desperdício, Estilo de Vida ou Essencial</p>
+              </div>
+              <select id="wasteFilterClass" class="select" style="width: auto; min-width: 185px;">
+                <option value="all">Todas as classificações</option>
+                <option value="waste">Apenas Desperdícios</option>
+                <option value="lifestyle">Apenas Estilo de Vida</option>
+                <option value="essential">Apenas Essenciais</option>
+              </select>
+            </div>
+            <div class="table-wrap" id="wasteTableWrap"></div>
+          </article>
+        </section>
+
+        <!-- ================= VIEW: VAULT (MEU COFRE) ================= -->
+        <section class="view" id="view-vault">
+          <div class="rc-kpi-grid" id="vaultKpiGrid"></div>
+
+          <article class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Criar Nova Caixinha / Cofre</h2>
+                <p class="card-subtitle">Separe dinheiro com rendimento estimado e acompanhe a evolução</p>
+              </div>
+            </div>
+            <form id="quickVaultForm" class="rc-form-inline">
+              <div class="form-group">
+                <label for="qvName">Nome do Cofre</label>
+                <input type="text" id="qvName" class="input" required placeholder="Ex.: Reserva, IPVA, Férias..." />
+              </div>
+              <div class="form-group">
+                <label for="qvIcon">Ícone</label>
+                <select id="qvIcon" class="select">
+                  <option value="🔐">🔐 Cofre</option>
+                  <option value="🛡️">🛡️ Reserva</option>
+                  <option value="✈️">✈️ Viagem</option>
+                  <option value="🏠">🏠 Imóvel</option>
+                  <option value="🚗">🚗 Veículo</option>
+                  <option value="💎">💎 Longo Prazo</option>
+                  <option value="🎓">🎓 Estudos</option>
+                  <option value="🎁">🎁 Presentes</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="qvInitial">Saldo Inicial</label>
+                <input type="number" id="qvInitial" class="input" step="0.01" min="0" value="0" />
+              </div>
+              <div class="form-group">
+                <label for="qvTarget">Objetivo (Opcional)</label>
+                <input type="number" id="qvTarget" class="input" step="0.01" min="0" placeholder="Ex.: 10000" />
+              </div>
+              <div class="form-group">
+                <label for="qvRate">Rendimento (% a.a.)</label>
+                <input type="number" id="qvRate" class="input" step="0.1" min="0" max="50" value="10.5" />
+              </div>
+              <button type="submit" class="btn btn-primary">+ Criar Cofre</button>
+            </form>
+          </article>
+
+          <div class="cards-grid-3" id="vaultsGrid"></div>
+
+          <div class="grid-2">
+            <article class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Projeção do Cofre (12 Meses)</h2>
+                  <p class="card-subtitle">Crescimento estimado com juros compostos das taxas configuradas</p>
+                </div>
+              </div>
+              <div class="chart-box" id="chartVaultProjection"></div>
+            </article>
+
+            <article class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Histórico de Movimentações do Cofre</h2>
+                  <p class="card-subtitle">Últimos depósitos e resgates registrados</p>
+                </div>
+              </div>
+              <div class="table-wrap" id="vaultHistoryWrap"></div>
+            </article>
+          </div>
+        </section>
+
+        <!-- ================= VIEW: REPORTS ================= -->
+        <section class="view" id="view-reports">
+          <div class="section-header-bar">
+            <div class="segmented-control" id="reportsRangeControl">
+              <button class="seg-btn" data-range="3">3 Meses</button>
+              <button class="seg-btn active" data-range="6">6 Meses</button>
+              <button class="seg-btn" data-range="12">12 Meses</button>
+            </div>
+            <div class="btn-group">
+              <button class="btn btn-outline" id="printReportBtn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+                Imprimir / Salvar PDF
+              </button>
+            </div>
+          </div>
+
+          <!-- Financial Health & Insights -->
+          <div class="grid-1-2">
+            <article class="card health-card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Índice de Saúde Financeira</h2>
+                  <p class="card-subtitle">Diagnóstico automático do seu perfil</p>
+                </div>
+              </div>
+              <div class="chart-box chart-box-gauge" id="chartHealthGauge"></div>
+              <div class="health-metrics" id="healthMetricsList"></div>
+            </article>
+
+            <article class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Diagnóstico e Recomendações</h2>
+                  <p class="card-subtitle">Insights baseados nos seus lançamentos, metas e orçamentos</p>
+                </div>
+              </div>
+              <div class="insights-list" id="financialInsightsList"></div>
+            </article>
+          </div>
+
+          <div class="grid-2">
+            <article class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Taxa de Economia Mensal (%)</h2>
+                  <p class="card-subtitle">Percentual da renda economizado vs. sua meta pessoal</p>
+                </div>
+              </div>
+              <div class="chart-box" id="chartSavingsRate"></div>
+            </article>
+
+            <article class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Gastos por Dia da Semana</h2>
+                  <p class="card-subtitle">Identifique em quais dias seu consumo é mais alto</p>
+                </div>
+              </div>
+              <div class="chart-box" id="chartWeekdaySpend"></div>
+            </article>
+          </div>
+
+          <article class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Ranking Completo de Categorias no Período</h2>
+                <p class="card-subtitle">Total gasto, quantidade de lançamentos e participação percentual</p>
+              </div>
+            </div>
+            <div class="table-wrap" id="reportCategoryRanking"></div>
+          </article>
+        </section>
+
+        <!-- ================= VIEW: PROFILE & SETTINGS ================= -->
+        <section class="view" id="view-profile">
+          <div class="profile-layout">
+            <!-- Left Column: Profile Hero & Multi-Profile Manager -->
+            <div class="stack-col">
+              <article class="card profile-hero-card">
+                <div class="profile-avatar-section">
+                  <div class="avatar avatar-xl" id="profileHeroAvatar"></div>
+                  <div class="avatar-actions">
+                    <label class="btn btn-outline btn-sm" for="avatarUploadInput">Alterar Foto</label>
+                    <input type="file" id="avatarUploadInput" accept="image/*" hidden />
+                    <button class="btn btn-ghost btn-sm" id="removeAvatarBtn">Usar Iniciais</button>
+                  </div>
+                  <div class="color-swatches" id="avatarColorSwatches" aria-label="Cor do avatar"></div>
+                </div>
+                <div class="profile-hero-meta">
+                  <h2 id="profileHeroName">--</h2>
+                  <p id="profileHeroEmail">--</p>
+                  <div class="profile-badges" id="profileHeroBadges"></div>
+                </div>
+                <div class="profile-quick-stats" id="profileQuickStats"></div>
+              </article>
+
+              <!-- Multi-Profile Switcher Card -->
+              <article class="card">
+                <div class="card-header">
+                  <div>
+                    <h2 class="card-title">Perfis Cadastrados</h2>
+                    <p class="card-subtitle">Mantenha finanças pessoais, familiares ou profissionais separadas</p>
+                  </div>
+                  <button class="btn btn-primary btn-sm" id="newProfileBtn">+ Novo Perfil</button>
+                </div>
+                <div class="profiles-list" id="profilesManagerList"></div>
+              </article>
+            </div>
+
+            <!-- Right Column: Edit Profile Form, Categories & Backup -->
+            <div class="stack-col">
+              <article class="card">
+                <div class="card-header">
+                  <div>
+                    <h2 class="card-title">Informações do Perfil</h2>
+                    <p class="card-subtitle">Personalize sua meta de poupança, renda e moeda</p>
+                  </div>
+                </div>
+                <form id="profileEditForm" class="form-grid-2">
+                  <div class="form-group">
+                    <label for="profName">Nome completo</label>
+                    <input type="text" id="profName" class="input" required />
+                  </div>
+                  <div class="form-group">
+                    <label for="profEmail">E-mail</label>
+                    <input type="email" id="profEmail" class="input" placeholder="voce@email.com" />
+                  </div>
+                  <div class="form-group">
+                    <label for="profRole">Profissão / Tipo de perfil</label>
+                    <input type="text" id="profRole" class="input" placeholder="Ex.: Analista, Autônomo, Casal..." />
+                  </div>
+                  <div class="form-group">
+                    <label for="profCurrency">Moeda principal</label>
+                    <select id="profCurrency" class="select">
+                      <option value="BRL">Real Brasileiro (R$)</option>
+                      <option value="USD">Dólar Americano (US$)</option>
+                      <option value="EUR">Euro (€)</option>
+                      <option value="GBP">Libra Esterlina (£)</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label for="profMonthlyIncome">Renda mensal prevista</label>
+                    <input type="number" id="profMonthlyIncome" class="input" step="0.01" min="0" />
+                  </div>
+                  <div class="form-group">
+                    <label for="profSavingsTarget">Meta de poupança mensal (%)</label>
+                    <input type="number" id="profSavingsTarget" class="input" min="1" max="90" />
+                  </div>
+                  <div class="form-group form-span-2">
+                    <label for="profBio">Objetivo financeiro principal</label>
+                    <input type="text" id="profBio" class="input" placeholder="Ex.: Construir reserva de emergência e investir todo mês" />
+                  </div>
+                  <div class="form-actions form-span-2" style="justify-content: space-between; flex-wrap: wrap;">
+                    <button type="button" class="btn btn-danger-outline" id="deleteActiveProfileBtn">Excluir Perfil Atual</button>
+                    <button type="submit" class="btn btn-primary">Salvar Alterações do Perfil</button>
+                  </div>
+                </form>
+              </article>
+
+              <!-- Categories Management -->
+              <article class="card">
+                <div class="card-header">
+                  <div>
+                    <h2 class="card-title">Categorias Personalizadas</h2>
+                    <p class="card-subtitle">Organize receitas e despesas do seu jeito</p>
+                  </div>
+                  <button class="btn btn-outline btn-sm" id="addCategoryBtn">+ Nova Categoria</button>
+                </div>
+                <div class="categories-chips-grid" id="categoriesManagerGrid"></div>
+              </article>
+
+              <!-- Data Backup & Portability -->
+              <article class="card">
+                <div class="card-header">
+                  <div>
+                    <h2 class="card-title">Backup e Dados Locais</h2>
+                    <p class="card-subtitle">Seus dados ficam salvos com segurança no navegador. Exporte backups quando quiser.</p>
+                  </div>
+                </div>
+                <div class="backup-actions-grid">
+                  <button class="btn btn-outline" id="exportJsonBtn">Exportar Backup (JSON)</button>
+                  <label class="btn btn-outline" for="importJsonInput" style="cursor:pointer;">Importar Backup (JSON)</label>
+                  <input type="file" id="importJsonInput" accept="application/json,.json" hidden />
+                  <button class="btn btn-outline" id="loadDemoDataBtn">Recarregar Dados Demo</button>
+                  <button class="btn btn-danger-outline" id="clearProfileDataBtn">Limpar Lançamentos</button>
+                  <button class="btn btn-danger-outline" id="deleteLoginAccountBtn" style="grid-column: 1 / -1;">Excluir Conta de Acesso (Login)</button>
+                </div>
+              </article>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- ================= AUTH OVERLAY (LOGIN / CADASTRO) ================= -->
+  <div class="auth-overlay" id="authOverlay" hidden>
+    <button type="button" class="auth-theme-btn" id="loginThemeToggleBtn" title="Alternar tema claro/escuro">
+      <span id="loginThemeIcon">🌙</span>
+      <span id="loginThemeText">Escuro</span>
+    </button>
+
+    <div class="auth-card" role="dialog" aria-modal="true" aria-labelledby="authCardTitle">
+      <div class="auth-brand">
+        <div class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M5 23L12.5 14.5L18.5 19.5L27 9" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M21 9H27V15" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div>
+          <h2 id="authCardTitle">FinançaPro</h2>
+          <p>Gestão Financeira Pessoal</p>
+        </div>
+      </div>
+
+      <div class="auth-tabs" role="tablist">
+        <button type="button" class="auth-tab active" data-auth-tab="login">Entrar</button>
+        <button type="button" class="auth-tab" data-auth-tab="register">Criar Conta</button>
+      </div>
+
+      <div class="auth-avatar-section">
+        <div class="auth-avatar-preview" id="authAvatarPreview"><span>FP</span></div>
+        <div class="auth-avatar-controls">
+          <label class="btn btn-outline btn-sm" for="authPhotoInput" style="cursor:pointer;">📷 Foto de Perfil</label>
+          <input type="file" id="authPhotoInput" accept="image/*" hidden />
+          <button type="button" class="btn btn-ghost btn-sm" id="authRemovePhotoBtn" hidden>Remover</button>
+        </div>
+      </div>
+
+      <form id="authForm" class="auth-form">
+        <div class="form-group" id="authNameGroup" hidden>
+          <label for="authName">Nome completo</label>
+          <input type="text" id="authName" class="input" placeholder="Ex.: Lucas Mendes" autocomplete="name" />
+        </div>
+        <div class="form-group">
+          <label for="authEmail">E-mail</label>
+          <input type="email" id="authEmail" class="input" required placeholder="voce@email.com" autocomplete="email" />
+        </div>
+        <div class="form-group">
+          <label for="authPassword">Senha</label>
+          <input type="password" id="authPassword" class="input" required placeholder="Sua senha de acesso" autocomplete="current-password" />
+        </div>
+
+        <div class="auth-error" id="authErrorBox" hidden></div>
+
+        <button type="submit" class="btn btn-primary auth-submit-btn" id="authSubmitBtn">Entrar no Painel</button>
+      </form>
+
+      <p class="auth-footnote">Seus dados ficam salvos localmente no seu navegador com privacidade total.</p>
+    </div>
+  </div>
+
+  <!-- ================= MODAL SYSTEM ================= -->
+  <div class="modal-backdrop" id="modalBackdrop" hidden>
+    <div class="modal" id="modalDialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-header">
+        <h3 id="modalTitle">Modal</h3>
+        <button class="icon-btn" id="closeModalBtn" aria-label="Fechar janela">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- Chart Tooltip (Floating) -->
+  <div class="chart-tooltip" id="chartTooltip" hidden></div>
+
+  <!-- Toast Notifications -->
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <!-- Scripts (classic defer for 100% file:// and http:// compatibility) -->
+  <script defer src="js/data.js"></script>
+  <script defer src="js/charts.js"></script>
+  <script defer src="js/app.js"></script>
+  <script defer src="js/auth.js"></script>
+</body>
+</html>
